@@ -1,0 +1,32 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+
+{{ if eq .Section "projects" }}
+<div class="project-list">
+    {{ range .Pages.ByWeight }}
+    <article class="project-card">
+        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        <p class="tagline">{{ .Params.tagline }}</p>
+        <span class="status">{{ .Params.status }}</span>
+    </article>
+    {{ end }}
+</div>
+{{ else if eq .Section "writing" }}
+<div class="writing-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <article class="writing-item">
+        <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+        <span class="date">{{ .Date.Format "January 2, 2006" }}</span>
+        {{ with .Params.summary }}<p class="summary">{{ . }}</p>{{ end }}
+    </article>
+    {{ end }}
+</div>
+{{ else }}
+{{ range .Pages }}
+<article>
+    <h3><a href="{{ .Permalink }}">{{ .Title }}</a></h3>
+</article>
+{{ end }}
+{{ end }}
+{{ end }}

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<article>
+    <h1>{{ .Title }}</h1>
+    {{ if .Params.date }}
+    <p class="date" style="color: var(--white-dim); font-size: 0.9rem;">{{ .Date.Format "January 2, 2006" }}</p>
+    {{ end }}
+    <div class="content">
+        {{ .Content }}
+    </div>
+</article>
+{{ end }}

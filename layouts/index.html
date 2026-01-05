@@ -1,0 +1,22 @@
+{{ define "main" }}
+<section class="hero">
+    <h1>Johnny Oh</h1>
+    <p class="tagline">{{ .Site.Params.description }}</p>
+    <p class="intro">{{ .Content }}</p>
+</section>
+
+<section class="section-links">
+    <a href="/about/" class="section-link">
+        <h3>About</h3>
+        <p>Background, experience, and what I'm looking for</p>
+    </a>
+    <a href="/projects/" class="section-link">
+        <h3>Projects</h3>
+        <p>Things I've built and shipped</p>
+    </a>
+    <a href="/writing/" class="section-link">
+        <h3>Writing</h3>
+        <p>Thoughts on AI, product, and building</p>
+    </a>
+</section>
+{{ end }}

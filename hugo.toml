@@ -1,0 +1,29 @@
+baseURL = "https://oh.gold/"
+languageCode = "en-us"
+title = "Johnny Oh"
+
+[params]
+  description = "Product builder, AI enthusiast, and founder"
+  author = "Johnny Oh"
+  # gaID = "G-XXXXXXXXXX"  # Uncomment when ready
+
+[menu]
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 1
+  [[menu.main]]
+    name = "Projects"
+    url = "/projects/"
+    weight = 2
+  [[menu.main]]
+    name = "Writing"
+    url = "/writing/"
+    weight = 3
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[outputs]
+  home = ["HTML"]
+  section = ["HTML"]
